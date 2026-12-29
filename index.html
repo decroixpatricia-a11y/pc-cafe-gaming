@@ -1000,18 +1000,20 @@ body > nav.wallpaper-side-nav {background-image:url("pcg-fast-menu-rechts.webp")
 .roblox-account-link:focus-visible,.roblox-copy:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .roblox-copy-fallback{width:100%;padding:8px;color:#fff;background:#181128;border:1px solid #a87bef;border-radius:8px}
 </style><style id="neutrale-achtergrond">
-/* De gamingkamer staat stil; optioneel verandert alleen een zachte kleurlaag. */
+/* Afbeelding in een eigen compositielaag; uitsluitend transform en opacity
+   bewegen, zonder zoom of herhaald schilderen van de kleurlaag. */
 html,body{background:#626879!important;background-image:none!important}
-.gaming-motion-bg{inset:0!important;overflow:hidden!important;background:linear-gradient(125deg,rgba(86,102,128,.24),rgba(118,91,116,.24)),url("pcg-fast-gamingkamer.webp") center center / cover no-repeat #626879!important;animation:none!important;transform:none;filter:saturate(.60) contrast(.83) brightness(1.02)!important;will-change:auto!important}
-.gaming-motion-bg::before,.gaming-motion-bg::after{content:none!important;display:none!important;animation:none!important}
-body.pcg-colour-motion .gaming-motion-bg{animation:pcgCalmDrift 48s ease-in-out infinite!important;will-change:transform!important}
-@keyframes pcgCalmDrift{0%,100%{transform:scale(1) translate3d(0,0,0)}30%{transform:translate3d(-1.4%,.7%,0) scale(1.07)}65%{transform:translate3d(1.4%,-.7%,0) scale(1.10)}}
-@media(prefers-reduced-motion:reduce){body.pcg-colour-motion .gaming-motion-bg{animation:none!important;transform:none!important;will-change:auto!important}}
-body.pcg-colour-motion .gaming-motion-bg::before{content:""!important;display:block!important;position:absolute;inset:0;pointer-events:none;background-color:rgba(64,92,145,.16);animation:pcgCalmTone 60s ease-in-out infinite!important}
-@keyframes pcgCalmTone{0%,100%{background-color:rgba(64,92,145,.16)}33%{background-color:rgba(116,76,145,.20)}66%{background-color:rgba(142,78,105,.17)}}
-@media(prefers-reduced-motion:reduce){body.pcg-colour-motion .gaming-motion-bg::before{content:none!important;display:none!important;animation:none!important}}
-.pcg-background-motion-setting{display:flex;justify-content:flex-end;margin:0 0 9px;padding:0;position:relative;z-index:5}
-#pcgBackgroundMotionToggle{background:#4b5065;color:#fff;border:1px solid #aeb1c5;border-radius:8px;font:600 13px/1.35 system-ui,sans-serif;padding:7px 12px;cursor:pointer;box-shadow:none;animation:none!important}
+.gaming-motion-bg{inset:0!important;overflow:hidden!important;background:#626879!important;animation:none!important;transform:none!important;filter:none!important;will-change:auto!important}
+.gaming-motion-bg::before{content:""!important;display:block!important;position:absolute;inset:0 -10%;pointer-events:none;background:linear-gradient(125deg,rgba(86,102,128,.24),rgba(118,91,116,.24)),url("pcg-fast-gamingkamer.webp") 65% center / cover no-repeat #626879;filter:saturate(.60) contrast(.83) brightness(1.02);transform:translate3d(-5%,0,0);animation:none!important;backface-visibility:hidden}
+.gaming-motion-bg::after{content:""!important;display:block!important;position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,rgba(64,92,145,.17),rgba(116,76,145,.20),rgba(142,78,105,.17));opacity:0;animation:none!important}
+body.pcg-colour-motion .gaming-motion-bg::before{animation:pcgSmoothPan 36s ease-in-out infinite alternate!important;will-change:transform}
+body.pcg-colour-motion .gaming-motion-bg::after{animation:pcgSmoothTint 60s ease-in-out infinite alternate!important;will-change:opacity}
+@keyframes pcgSmoothPan{from{transform:translate3d(-5%,0,0)}to{transform:translate3d(-7%,0,0)}}
+@keyframes pcgSmoothTint{from{opacity:0}to{opacity:.80}}
+@media(prefers-reduced-motion:reduce){body.pcg-colour-motion .gaming-motion-bg::before{animation:none!important;transform:translate3d(-5%,0,0);will-change:auto}body.pcg-colour-motion .gaming-motion-bg::after{animation:none!important;opacity:0;will-change:auto}}
+.pcg-background-motion-setting{display:flex;justify-content:flex-start;margin:0 0 9px;padding:0;position:relative;z-index:5}
+#pcgBackgroundMotionToggle{background:linear-gradient(110deg,#253b56,#492f59)!important;color:#fff;border:1px solid #65c9e6!important;border-radius:8px;font:600 13px/1.35 system-ui,sans-serif;padding:7px 12px;cursor:pointer;box-shadow:0 0 8px #4ba9ce55!important;animation:none!important}
+#pcgBackgroundMotionToggle[aria-pressed="true"]{border-color:#bca2ed!important;box-shadow:0 0 8px #b58ce666!important}
 #pcgBackgroundMotionToggle:focus-visible{outline:2px solid white;outline-offset:3px}
 #pcgBackgroundMotionToggle:disabled{opacity:.75;cursor:default}
 main.shell{background:rgba(42,49,62,.07)!important;backdrop-filter:none!important}
