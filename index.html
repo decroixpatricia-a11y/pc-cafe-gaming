@@ -1006,9 +1006,9 @@ html,body{background:#626879!important;background-image:none!important}
 .gaming-motion-bg{inset:0!important;overflow:hidden!important;background:#626879!important;animation:none!important;transform:none!important;filter:none!important;will-change:auto!important}
 .gaming-motion-bg::before{content:""!important;display:block!important;position:absolute;inset:-4% 0;pointer-events:none;background:linear-gradient(125deg,rgba(86,102,128,.24),rgba(118,91,116,.24)),url("pcg-fast-gamingkamer.webp") center center / cover no-repeat #626879;filter:saturate(.60) contrast(.83) brightness(1.02);transform:translate3d(0,-1.7%,0);animation:none!important;backface-visibility:hidden}
 .gaming-motion-bg::after{content:""!important;display:block!important;position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,rgba(64,92,145,.17),rgba(116,76,145,.20),rgba(142,78,105,.17));opacity:0;animation:none!important}
-body.pcg-colour-motion .gaming-motion-bg::before{animation:pcgSmoothPan 42s ease-in-out infinite alternate!important;will-change:transform}
+body.pcg-colour-motion .gaming-motion-bg::before{animation:pcgSmoothPan 16s ease-in-out infinite alternate!important;will-change:transform}
 body.pcg-colour-motion .gaming-motion-bg::after{animation:pcgSmoothTint 60s ease-in-out infinite alternate!important;will-change:opacity}
-@keyframes pcgSmoothPan{from{transform:translate3d(0,-1.7%,0)}to{transform:translate3d(0,-3.0%,0)}}
+@keyframes pcgSmoothPan{from{transform:translate3d(0,-1.7%,0)}to{transform:translate3d(0,3.2%,0)}}
 @keyframes pcgSmoothTint{from{opacity:0}to{opacity:.80}}
 @media(prefers-reduced-motion:reduce){body.pcg-colour-motion .gaming-motion-bg::before{animation:none!important;transform:translate3d(0,-1.7%,0);will-change:auto}body.pcg-colour-motion .gaming-motion-bg::after{animation:none!important;opacity:0;will-change:auto}}
 .pcg-background-motion-setting{display:flex;justify-content:flex-end;margin:0 0 9px;padding:0;position:relative;z-index:5}
